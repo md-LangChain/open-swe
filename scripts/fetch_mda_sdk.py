@@ -148,6 +148,16 @@ class SdkSource:
 
 
 def main() -> None:
+    pyproject = tomllib.loads(Path(sys.argv[1]).read_text())
+    source_table = (
+        pyproject.get("tool", {}).get("uv", {}).get("sources", {}).get("managed-deepagents")
+    )
+    if not isinstance(source_table, dict) or "git" not in source_table:
+        # Registry or path pins need no private clone; leave an empty override.
+        print("fetch_mda_sdk: no git source for managed-deepagents; using registry/path")
+        OVERRIDE.parent.mkdir(parents=True, exist_ok=True)
+        OVERRIDE.write_text("")
+        return
     source = SdkSource.from_pyproject(Path(sys.argv[1]))
     token = BuildSecrets().token(source.repo)
     if token is None:

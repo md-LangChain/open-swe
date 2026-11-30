@@ -9,7 +9,7 @@ dependencies = [
     "deepagents==0.7.41",
     # The types of the event endpoint requests the MDA deployment's channels send (mda/),
     # from the SDK commit the deployment runs, pinned below as mda/ pins it (vendor/README.md).
-    "managed-deepagents==0.10.4",
+    "managed-deepagents==0.10.8.dev1",
     # Verifies the signature MDA puts on those requests (MDA_SERVICE_SECRET).
     "standardwebhooks>=1.1.0",
     "fastapi>=0.141.1",
@@ -62,9 +62,8 @@ dev = [
 # Shared with mda/: the contract between the backend and its MDA runtime.
 [tool.uv.sources]
 open-swe-runtime-api = { path = "packages/runtime-api", editable = true }
-# Vendored langchainplus pin (vendor/managed-deepagents/ORIGIN.md) so LangSmith
-# Cloud builds do not need private git credentials for langchainplus.
-managed-deepagents = { path = "vendor/managed-deepagents" }
+# managed-deepagents comes from PyPI (exact pin above). Do not use the private
+# langchainplus git source — LangSmith Cloud builds have no credentials for it.
 
 [tool.uv]
 constraint-dependencies = [

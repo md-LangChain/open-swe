@@ -31,13 +31,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           OVERLAY_DIR="$(mktemp -d)"
-          mkdir -p "$OVERLAY_DIR/.github/workflows" "$OVERLAY_DIR/docs"
+          mkdir -p "$OVERLAY_DIR/.github/workflows" "$OVERLAY_DIR/docs" "$OVERLAY_DIR/scripts"
           cp .github/workflows/sync-upstream.yml "$OVERLAY_DIR/.github/workflows/"
+          cp scripts/fetch_mda_sdk.py "$OVERLAY_DIR/scripts/"
           if [ -f docs/LANGSMITH_SETUP.md ]; then
             cp docs/LANGSMITH_SETUP.md "$OVERLAY_DIR/docs/"
-          fi
-          if [ -d vendor/managed-deepagents ]; then
-            cp -a vendor/managed-deepagents "$OVERLAY_DIR/"
           fi
 
           git remote add upstream https://github.com/langchain-ai/open-swe.git
@@ -48,62 +46,41 @@ jobs:
           git checkout main
           git reset --hard upstream/main
 
-          mkdir -p .github/workflows docs vendor
+          mkdir -p .github/workflows docs scripts
           cp "$OVERLAY_DIR/.github/workflows/sync-upstream.yml" .github/workflows/
+          cp "$OVERLAY_DIR/scripts/fetch_mda_sdk.py" scripts/
           if [ -f "$OVERLAY_DIR/docs/LANGSMITH_SETUP.md" ]; then
             cp "$OVERLAY_DIR/docs/LANGSMITH_SETUP.md" docs/
           fi
-          if [ -d "$OVERLAY_DIR/managed-deepagents" ]; then
-            rm -rf vendor/managed-deepagents
-            cp -a "$OVERLAY_DIR/managed-deepagents" vendor/managed-deepagents
-          fi
 
-          # Re-apply public-deploy dependency wiring after upstream reset.
+          # Re-apply public PyPI pin after upstream reset (no private langchainplus git).
           python3 - <<'PY'
+          import re
           from pathlib import Path
 
-          def pin_root(path: Path) -> None:
-              text = path.read_text()
-              text = text.replace(
-                  '"managed-deepagents>=0.10.1"',
-                  '"managed-deepagents==0.10.4"',
-              )
-              old = (
-                  'managed-deepagents = { git = "https://github.com/langchain-ai/langchainplus", '
-                  'rev = "ce54e2e03a7d903b5450f059e5551cff17c1cf71", '
-                  'subdirectory = "sdks/managed-deepagents/packages/pypi" }'
-              )
-              new = 'managed-deepagents = { path = "vendor/managed-deepagents" }'
-              if old in text:
-                  text = text.replace(old, new)
-              # Broader fallback if upstream changed the rev.
-              if "langchainplus" in text and "managed-deepagents" in text:
-                  import re
-                  text = re.sub(
-                      r'managed-deepagents = \{ git = "https://github.com/langchain-ai/langchainplus"[^}]+\}',
-                      new,
-                      text,
-                      count=1,
-                  )
-              path.write_text(text)
+          PIN = '"managed-deepagents==0.10.8.dev1"'
 
-          def pin_mda(path: Path) -> None:
+          def rewrite(path: Path) -> None:
               text = path.read_text()
-              text = text.replace(
-                  '"managed-deepagents>=0.10.1"',
-                  '"managed-deepagents==0.10.4"',
-              )
-              import re
               text = re.sub(
-                  r'managed-deepagents = \{ git = "https://github.com/langchain-ai/langchainplus"[^}]+\}',
-                  'managed-deepagents = { path = "../vendor/managed-deepagents" }',
+                  r'"managed-deepagents>=[^"]+"',
+                  PIN,
                   text,
-                  count=1,
+              )
+              text = re.sub(
+                  r'"managed-deepagents==[^"]+"',
+                  PIN,
+                  text,
+              )
+              text = re.sub(
+                  r'\nmanaged-deepagents = \{ git = "https://github.com/langchain-ai/langchainplus"[^}]+\}\n',
+                  "\n",
+                  text,
               )
               path.write_text(text)
 
-          pin_root(Path("pyproject.toml"))
-          pin_mda(Path("mda/pyproject.toml"))
+          rewrite(Path("pyproject.toml"))
+          rewrite(Path("mda/pyproject.toml"))
           PY
 
           if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then

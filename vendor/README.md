@@ -3,9 +3,9 @@
 > [!IMPORTANT]
 > **Vendoring grants no license.** The code in this directory is copied here only so this repository can build and run it. Neither Open SWE's [MIT License](../LICENSE) nor the code's presence in this repository licenses it to anyone. Any rights to it come only from its owner, on the owner's own terms. A license file inside a vendored directory was copied from upstream with the rest of the code: this repository does not grant it.
 
-## Managed Deep Agents SDK (`managed-deepagents/`)
+## Managed Deep Agents SDK (not vendored in this fork)
 
-Vendored so LangSmith Cloud builds of this fork do not need private git access to `langchain-ai/langchainplus`. See [`managed-deepagents/ORIGIN.md`](managed-deepagents/ORIGIN.md) for the source commit. Both `pyproject.toml` and `mda/pyproject.toml` install it as a path source with an exact `managed-deepagents==0.10.4` dependency pin (LangSmith's MDA prepare requires an exact registry-style pin).
+This fork pins `managed-deepagents==0.10.8.dev1` from PyPI in both `pyproject.toml` and `mda/pyproject.toml` so LangSmith Cloud can build without private `langchainplus` git access. Upstream open-swe still uses a langchainplus git pin.
 
 ## `langchain-quickjs/`
 
