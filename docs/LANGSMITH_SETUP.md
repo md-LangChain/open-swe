@@ -1,4 +1,4 @@
-# LangSmith setup (md-LangChain fork)
+# LangSmith setup (parrent-co fork)
 
 This fork tracks [`langchain-ai/open-swe`](https://github.com/langchain-ai/open-swe) via `.github/workflows/sync-upstream.yml`.  
 When LangSmith has **Automatically update on push** enabled, each sync rebuilds your deployments.
@@ -18,7 +18,7 @@ Full env and GitHub/Slack app details: [INSTALLATION.md](./INSTALLATION.md) and 
 
 - [ ] LangSmith workspace on a plan that supports Agent Servers
 - [ ] Managed Deep Agents access (required for the `mda/` deployment)
-- [ ] Org/admin access to authorize LangSmith’s GitHub app for `md-LangChain/open-swe`
+- [ ] Org/admin access to authorize LangSmith’s GitHub app for `parrent-co/open-swe`
 - [ ] Ability to create a GitHub App and a Slack app for your team
 
 ---
@@ -27,13 +27,13 @@ Full env and GitHub/Slack app details: [INSTALLATION.md](./INSTALLATION.md) and 
 
 1. LangSmith → **Agent Servers** → **+ Agent Server**
 2. Authorize **hosted-langserve** if prompted (org owner/admin once)
-3. Confirm the app can see `md-LangChain/open-swe` (GitHub → Settings → Applications → `hosted-langserve`)
+3. Confirm the app can see `parrent-co/open-swe` (GitHub → Settings → Applications → `hosted-langserve`)
 
 ---
 
 ## 2. Create the backend Agent Server
 
-1. Source: **GitHub** → `md-LangChain/open-swe`
+1. Source: **GitHub** → `parrent-co/open-swe`
 2. Branch: `main`
 3. Config file: `langgraph.json`
 4. Enable **Automatically update Agent Server on push to branch**
@@ -89,7 +89,7 @@ Saving env vars rolls a new revision.
 ## Keeping up to date
 
 ```text
-langchain-ai/open-swe  --(sync Action)-->  md-LangChain/open-swe@main
+langchain-ai/open-swe  --(sync Action)-->  parrent-co/open-swe@main
                                                     |
                                                     | LangSmith auto-update
                                                     v
