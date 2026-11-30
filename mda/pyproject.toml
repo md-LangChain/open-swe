@@ -42,9 +42,9 @@ test = [
 # private langchainplus git source LangSmith Cloud cannot clone.
 [tool.uv.sources]
 # The code mode, vendored so Robin can change it before upstream does.
-langchain-quickjs = { path = "../vendor/langchain-quickjs", editable = true }
+langchain-quickjs = { path = "vendor/langchain-quickjs", editable = true }
 # Shared with the backend; `mda build` bundles it as a local package.
-open-swe-runtime-api = { path = "../packages/runtime-api", editable = true }
+open-swe-runtime-api = { path = "vendor/open-swe-runtime-api", editable = true }
 
 # Its own type-check root: checked against this project's environment alone, an
 # import of the backend (`openswe`) or a database driver fails to resolve.

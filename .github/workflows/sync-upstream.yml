@@ -53,25 +53,18 @@ jobs:
             cp "$OVERLAY_DIR/docs/LANGSMITH_SETUP.md" docs/
           fi
 
-          # Re-apply public PyPI pin after upstream reset (no private langchainplus git).
+          # Public LangSmith deploy overlay: PyPI MDA pin + path deps inside mda/.
           python3 - <<'PY'
           import re
+          import shutil
           from pathlib import Path
 
           PIN = '"managed-deepagents==0.10.8.dev1"'
 
           def rewrite(path: Path) -> None:
               text = path.read_text()
-              text = re.sub(
-                  r'"managed-deepagents>=[^"]+"',
-                  PIN,
-                  text,
-              )
-              text = re.sub(
-                  r'"managed-deepagents==[^"]+"',
-                  PIN,
-                  text,
-              )
+              text = re.sub(r'"managed-deepagents>=[^"]+"', PIN, text)
+              text = re.sub(r'"managed-deepagents==[^"]+"', PIN, text)
               text = re.sub(
                   r'\nmanaged-deepagents = \{ git = "https://github.com/langchain-ai/langchainplus"[^}]+\}\n',
                   "\n",
@@ -81,6 +74,28 @@ jobs:
 
           rewrite(Path("pyproject.toml"))
           rewrite(Path("mda/pyproject.toml"))
+
+          mda = Path("mda/pyproject.toml")
+          text = mda.read_text()
+          text = text.replace(
+              'langchain-quickjs = { path = "../vendor/langchain-quickjs", editable = true }',
+              'langchain-quickjs = { path = "vendor/langchain-quickjs", editable = true }',
+          )
+          text = text.replace(
+              'open-swe-runtime-api = { path = "../packages/runtime-api", editable = true }',
+              'open-swe-runtime-api = { path = "vendor/open-swe-runtime-api", editable = true }',
+          )
+          mda.write_text(text)
+
+          vendor = Path("mda/vendor")
+          vendor.mkdir(parents=True, exist_ok=True)
+          for src, dest in [
+              (Path("packages/runtime-api"), vendor / "open-swe-runtime-api"),
+              (Path("vendor/langchain-quickjs"), vendor / "langchain-quickjs"),
+          ]:
+              if dest.exists():
+                  shutil.rmtree(dest)
+              shutil.copytree(src, dest)
           PY
 
           if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then

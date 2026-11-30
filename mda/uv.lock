@@ -1278,7 +1278,7 @@ wheels = [
 [[package]]
 name = "langchain-quickjs"
 version = "0.4.0"
-source = { editable = "../vendor/langchain-quickjs" }
+source = { editable = "vendor/langchain-quickjs" }
 dependencies = [
     { name = "bsdiff4" },
     { name = "deepagents" },
@@ -1713,12 +1713,12 @@ requires-dist = [
     { name = "langchain-fireworks", specifier = ">=1.8.0,<2.0.0" },
     { name = "langchain-google-genai", specifier = ">=4.5.2" },
     { name = "langchain-openai", specifier = ">=1.8.5,<2.0.0" },
-    { name = "langchain-quickjs", editable = "../vendor/langchain-quickjs" },
+    { name = "langchain-quickjs", editable = "vendor/langchain-quickjs" },
     { name = "langsmith", specifier = ">=0.16.1" },
     { name = "managed-deepagents", specifier = "==0.10.8.dev1" },
     { name = "markdownify", specifier = "==1.2.3" },
     { name = "mcp", specifier = ">=2.2.0" },
-    { name = "open-swe-runtime-api", editable = "../packages/runtime-api" },
+    { name = "open-swe-runtime-api", editable = "vendor/open-swe-runtime-api" },
     { name = "pydantic", specifier = ">=2.11" },
     { name = "stagehand", specifier = "==4.4.0" },
     { name = "stagehand-middleware", specifier = "==0.1.2" },
@@ -1733,7 +1733,7 @@ test = [
 [[package]]
 name = "open-swe-runtime-api"
 version = "0.0.0"
-source = { editable = "../packages/runtime-api" }
+source = { editable = "vendor/open-swe-runtime-api" }
 dependencies = [
     { name = "httpx2" },
     { name = "langchain" },
