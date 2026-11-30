@@ -3,9 +3,9 @@
 > [!IMPORTANT]
 > **Vendoring grants no license.** The code in this directory is copied here only so this repository can build and run it. Neither Open SWE's [MIT License](../LICENSE) nor the code's presence in this repository licenses it to anyone. Any rights to it come only from its owner, on the owner's own terms. A license file inside a vendored directory was copied from upstream with the rest of the code: this repository does not grant it.
 
-## Managed Deep Agents SDK (not vendored)
+## Managed Deep Agents SDK (`managed-deepagents/`)
 
-The Managed Deep Agents SDK is not vendored. `mda/` and the backend install its `managed-deepagents` Python runtime from langchainplus's `sdks/managed-deepagents/packages/pypi` at the commit `[tool.uv.sources]` pins in both `pyproject.toml`s (today on its `mda/0.11` branch, until MDA 0.11 is released), and `make mda-cli` builds the `mda` CLI from that same commit (see the Makefile). Change the SDK upstream, then move both pins to the new commit and relock both projects.
+Vendored so LangSmith Cloud builds of this fork do not need private git access to `langchain-ai/langchainplus`. See [`managed-deepagents/ORIGIN.md`](managed-deepagents/ORIGIN.md) for the source commit. Both `pyproject.toml` and `mda/pyproject.toml` install it as a path source with an exact `managed-deepagents==0.10.4` dependency pin (LangSmith's MDA prepare requires an exact registry-style pin).
 
 ## `langchain-quickjs/`
 

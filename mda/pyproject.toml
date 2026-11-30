@@ -4,7 +4,7 @@ version = "0.0.0"
 description = "Robin's coding agent and pull request reviewer as one Managed Deep Agent; the Robin backend serves their tools."
 requires-python = ">=3.14"
 dependencies = [
-    "managed-deepagents>=0.10.1",
+    "managed-deepagents==0.10.4",
     "deepagents==0.7.41",
     "langchain[mcp]>=1.5.2",
     "langchain-anthropic>=1.7.12",
@@ -38,11 +38,11 @@ test = [
     "pytest-asyncio>=1.4.0",
 ]
 
-# The SDK's mda/0.11 branch in langchainplus, at a pinned commit until 0.11 is released;
-# `make mda-cli` builds the `mda` CLI from the same commit into the installed runtime,
-# and the backend's pyproject.toml pins the same commit (vendor/README.md).
+# Vendored langchainplus pin (vendor/managed-deepagents/ORIGIN.md). Exact
+# registry-style pin above satisfies LangSmith's MDA prepare check; the path
+# source is what the build actually installs.
 [tool.uv.sources]
-managed-deepagents = { git = "https://github.com/langchain-ai/langchainplus", rev = "ce54e2e03a7d903b5450f059e5551cff17c1cf71", subdirectory = "sdks/managed-deepagents/packages/pypi" }
+managed-deepagents = { path = "../vendor/managed-deepagents" }
 # The code mode, vendored so Robin can change it before upstream does.
 langchain-quickjs = { path = "../vendor/langchain-quickjs", editable = true }
 # Shared with the backend; `mda build` bundles it as a local package.
